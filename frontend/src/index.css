@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: 180 90 60;
+    --color-secondary: 90 131 80;
+    --color-bg: 253 250 244;
+  }
+
+  /* ============== DARK MODE PALETTE ==============
+     Triggered by the `.dark` class on <html> (set by useTheme hook).
+     Uses semantic class overrides so all existing components flip without
+     needing per-component `dark:` variants. */
+  .dark {
+    color-scheme: dark;
+  }
+  .dark body {
+    background-color: #1a1109;
+    color: #f4ead8;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-feature-settings: "rlig" 1, "calt" 1; }
+  h1, h2, h3, h4 { font-family: "Fraunces", "Playfair Display", serif; letter-spacing: -0.01em; }
+
+  ::selection { background: rgba(180, 90, 60, 0.35); color: #fff; }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #e1825a55; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #b45a3c88; }
+  .dark ::-webkit-scrollbar-thumb { background: #76321f88; }
+
+  /* Focus visible */
+  :focus-visible {
+    outline: 2px solid #b45a3c;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-clay-600 text-white hover:bg-clay-700 active:bg-clay-800 shadow-soft hover:shadow-elevated; }
+  .btn-secondary { @apply btn bg-sage-600 text-white hover:bg-sage-700; }
+  .btn-outline { @apply btn border border-clay-300 text-clay-700 hover:bg-clay-50; }
+  .btn-ghost { @apply btn text-ink hover:bg-cream-100; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+
+  .card { @apply rounded-2xl bg-white shadow-soft border border-cream-100; }
+  .card-hover { @apply card transition-all duration-300 hover:shadow-elevated hover:-translate-y-0.5; }
+
+  .input {
+    @apply w-full rounded-xl border border-cream-200 bg-white px-4 py-2.5 text-sm
+           placeholder:text-ink-muted focus:border-clay-500 focus:ring-2 focus:ring-clay-200
+           transition disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .label { @apply block text-sm font-medium text-ink mb-1.5; }
+
+  .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium; }
+  .badge-success { @apply badge bg-sage-100 text-sage-800; }
+  .badge-warning { @apply badge bg-cream-200 text-cream-800; }
+  .badge-info { @apply badge bg-clay-100 text-clay-800; }
+  .badge-danger { @apply badge bg-red-100 text-red-800; }
+  .badge-neutral { @apply badge bg-stone-100 text-stone-700; }
+
+  .skeleton {
+    background: linear-gradient(90deg, #f3e9df 0%, #faf3e3 50%, #f3e9df 100%);
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-md;
+  }
+
+  .container-page { @apply container mx-auto py-6 sm:py-8 lg:py-10; }
+  .section-title { @apply font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-ink; }
+  .section-sub { @apply text-ink-muted text-sm sm:text-base mt-2 max-w-2xl; }
+
+  /* ============== DARK MODE COMPONENT OVERRIDES ============== */
+  .dark .card,
+  .dark .card-hover {
+    @apply bg-[#241810] border-[#3a2418] shadow-none;
+  }
+  .dark .input {
+    @apply bg-[#241810] border-[#3a2418] text-cream-100 placeholder:text-ink-muted/70 focus:border-clay-400;
+  }
+  .dark .label { @apply text-cream-100; }
+  .dark .btn-outline { @apply border-clay-500/40 text-clay-200 hover:bg-white/5; }
+  .dark .btn-ghost { @apply text-cream-100 hover:bg-white/5; }
+  .dark .skeleton {
+    background: linear-gradient(90deg, #241810 0%, #3a2418 50%, #241810 100%);
+  }
+  .dark .section-title,
+  .dark .section-sub { @apply text-cream-100; }
+  .dark .section-sub { @apply text-cream-200/70; }
+
+  .dark .badge-success { @apply bg-sage-700/30 text-sage-200; }
+  .dark .badge-warning { @apply bg-amber-700/30 text-amber-200; }
+  .dark .badge-info { @apply bg-clay-700/30 text-clay-200; }
+  .dark .badge-danger { @apply bg-red-700/30 text-red-200; }
+  .dark .badge-neutral { @apply bg-stone-700/30 text-stone-200; }
+
+  /* Surfaces that originally used cream backgrounds */
+  .dark .bg-cream-50 { background-color: #1a1109 !important; }
+  .dark .bg-cream-100 { background-color: #2b1c12 !important; }
+  .dark thead.bg-cream-100,
+  .dark .bg-cream-200 { background-color: #2b1c12 !important; }
+  .dark .border-cream-100,
+  .dark .border-cream-200 { border-color: #3a2418 !important; }
+  .dark .divide-cream-100 > * + * { border-color: #3a2418 !important; }
+  .dark .hover\:bg-cream-100:hover { background-color: rgba(255, 255, 255, 0.04) !important; }
+  .dark .hover\:bg-cream-200:hover { background-color: rgba(255, 255, 255, 0.06) !important; }
+
+  /* Ink/text overrides in dark */
+  .dark .text-ink { color: #f4ead8 !important; }
+  .dark .text-ink-muted { color: #b3a48f !important; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
